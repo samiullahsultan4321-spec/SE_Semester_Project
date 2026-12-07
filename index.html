@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Tic-Tac-Toe</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <noscript><p class="nojs">This game requires JavaScript.</p></noscript>
+
+  <main class="app">
+    <header class="top">
+      <h1>Tic-Tac-Toe</h1>
+      <div class="modes" id="modes" role="group" aria-label="Game mode">
+        <button type="button" class="mode" data-mode="PVP" aria-pressed="true">Two players</button>
+        <button type="button" class="mode" data-mode="PVC" aria-pressed="false">vs Computer</button>
+      </div>
+    </header>
+
+    <section class="scores" aria-label="Score this session">
+      <div class="score" data-for="X"><span class="score-label"><i class="dot dot-x"></i>X</span><strong id="score-X">0</strong></div>
+      <div class="score" data-for="D"><span class="score-label">Draws</span><strong id="score-D">0</strong></div>
+      <div class="score" data-for="O"><span class="score-label"><i class="dot dot-o"></i>O</span><strong id="score-O">0</strong></div>
+    </section>
+
+    <p class="status" id="status" role="status" aria-live="polite">
+      <span class="status-mark" id="status-mark" aria-hidden="true"></span>
+      <span id="status-text">Loading…</span>
+    </p>
+    <p class="notice" id="notice" role="status" aria-live="polite"></p>
+
+    <div class="board" id="board" data-turn="" role="group" aria-label="Game board">
+      <svg class="grid-lines" viewBox="0 0 300 300" aria-hidden="true" focusable="false">
+        <path d="M100 10 V290 M200 10 V290 M10 100 H290 M10 200 H290"/>
+      </svg>
+      <!-- the nine cell buttons are created by js/ui.js -->
+      <svg class="strike" id="strike" viewBox="0 0 300 300" aria-hidden="true" focusable="false"></svg>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="restart" id="restart">New Game</button>
+      <label class="difficulty" id="difficulty-wrap" hidden>
+        Difficulty
+        <select id="difficulty">
+          <option value="EASY">Easy</option>
+          <option value="MEDIUM" selected>Medium</option>
+          <option value="HARD">Hard</option>
+        </select>
+      </label>
+    </div>
+
+    <footer class="foot">Software Engineering, Fall 2026. Talha Talib, Samiullah, Atif Hussain.</footer>
+  </main>
+
+  <!-- Load order matters: engine first, then the layers that use it. -->
+  <script src="js/engine.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/remote-engine.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/controller.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
