@@ -1,0 +1,11 @@
+{
+  "name": "tic-tac-toe",
+  "version": "1.0.0",
+  "description": "Web-Based 3x3 Tic-Tac-Toe: UI layer, game controller, game logic engine and optional Node backend (SE Fall 2026).",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/run-all.js"
+  },
+  "engines": { "node": ">=18" }
+}
